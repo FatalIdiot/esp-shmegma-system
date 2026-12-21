@@ -3,7 +3,8 @@
 #include <array>
 #include "driver/gpio.h"
 
-#include "inputDefines.h"
+#include "inputs/inputDefines.h"
+#include "events/cEvents.h"
 
 namespace ShmSys {
     class cInputs {
@@ -15,11 +16,13 @@ namespace ShmSys {
         };
 
         public:
-            cInputs();
+            cInputs(cEvents* eventsMrg);
             ~cInputs();
 
             void ProcessButtons();
         private:
+            cEvents* pEventsMgr;
+
             std::array<Button, 2> mButtons = {{
                 { ButtonName::UP, GPIO_NUM_4 },
                 { ButtonName::DOWN, GPIO_NUM_5 }

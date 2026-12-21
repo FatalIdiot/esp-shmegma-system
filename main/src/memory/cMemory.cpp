@@ -7,7 +7,7 @@
     #include "esp_psram.h"
 #endif
 
-#include "../utils/log.h"
+#include "utils/log.h"
 #include "cMemory.h"
 
 namespace ShmSys {

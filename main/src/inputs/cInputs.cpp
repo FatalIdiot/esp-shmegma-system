@@ -1,12 +1,15 @@
 #include <utility>
 
-#include "../utils/log.h"
+#include "utils/log.h"
 #include "cInputs.h"
+#include "events/eventTypes/cEventButtonPress.h"
+#include "events/eventTypes/cEventButtonRelease.h"
 
 namespace ShmSys {
-    cInputs::cInputs() {
+    cInputs::cInputs(cEvents* eventsMrg) {
         ESP_LOGI("INP", "Input Manager constructor");
         ConfInputs();
+        pEventsMgr = eventsMrg;
     }
     cInputs::~cInputs() {
         ESP_LOGI("INP", "Input Manager destructor");
@@ -31,9 +34,10 @@ namespace ShmSys {
         for(Button& btn : mButtons) {
             btn.curState = static_cast<ButtonState>(gpio_get_level(btn.pin));
             if(btn.curState != btn.prevState) {
-                ESP_LOGI("INP", "Prev state: %d, Cur state: %d", btn.prevState, btn.curState);
-                ESP_LOGI("INP", "Button %d changed to %s", btn.pin, 
-                    btn.curState == ButtonState::PRESSED ? "pressed" : "released");
+                if(btn.curState == ButtonState::PRESSED)
+                    pEventsMgr->DispatchEvent(cEventButtonPress{btn.name});
+                else
+                    pEventsMgr->DispatchEvent(cEventButtonRelease{btn.name});
             }
             btn.prevState = btn.curState;
         }
