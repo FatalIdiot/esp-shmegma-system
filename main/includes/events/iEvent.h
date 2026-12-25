@@ -1,7 +1,12 @@
 #pragma once
 
+#include <cstdint>
+
+typedef uint8_t EVENT_ENUM_TYPE;
+typedef uint8_t HANDLE_EVENT_MASK_TYPE;
+
 namespace ShmSys {
-    enum class EventType {
+    enum class EventType : EVENT_ENUM_TYPE {
         BTN_PRESS,
         BTN_RELEASE
     };

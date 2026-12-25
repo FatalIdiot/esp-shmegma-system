@@ -24,9 +24,10 @@ namespace ShmSys {
         
         const unsigned int lastIndex = mEventQueue.size() > MAX_EVENTS_PER_FRAME 
             ? MAX_EVENTS_PER_FRAME - 1 : mEventQueue.size() - 1;
-        for(int i = 0; i < lastIndex; i++) {
+        for(int i = 0; i < lastIndex + 1; i++) {
             for(auto &handler : mEventHandlers) {
-                handler->HandleEvent(mEventQueue[i]);
+                if(handler->CanHandle(mEventQueue[i].mType))
+                    handler->HandleEvent(mEventQueue[i]);
             }
         }
         mEventQueue.erase(mEventQueue.begin(), mEventQueue.begin() + (lastIndex + 1));
