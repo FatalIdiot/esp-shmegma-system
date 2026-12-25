@@ -12,10 +12,13 @@ namespace ShmSys {
             ~cEvents();
 
             void DispatchEvent(const IEvent& event);
+            void HandleEvents();
             void RegisterHandler(IEventHandler *handler);
             void ClearHandlers();
 
         private:
             std::vector<IEventHandler*> mEventHandlers;
+
+            std::vector<IEvent> mEventQueue;
     };
 }
